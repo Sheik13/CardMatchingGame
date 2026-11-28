@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+    <header>
+        <title>Memory Game</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="script.js" defer></script>
+
+        <!--- Audio files for game -->
+        <audio id="wrong">
+            <source src="/sounds/wrong.mp3" type="audio/mpeg">   
+        </audio>
+        <audio id="click">
+            <source src="/sounds/click.mp3" type="audio/mpeg">   
+        </audio>
+        <audio id="win">
+            <source src="/sounds/victory.mp3" type="audio/mpeg">   
+        </audio>
+        <audio id="loop">
+            <source src="/sounds/8bit-ringtone.mp3" type="audio/mpeg">   
+        </audio>
+        <audio id="song">
+            <source src="/sounds/8bit-music.mp3" type="audio/mpeg">   
+        </audio>
+
+        <!---Buttons for songs -->
+        <div id="audioButtons">
+            <button id="loopButton">Music One</button>
+            <button id="songButton">Music Two</button>
+            <button id="silence">No Music</button>
+        </div>
+    </header>
+    <body id="main">
+        <h1>Memory Game</h1>
+
+        <!--- score counter and reset button -->
+        <p>Score: <span id="score"></span> </p>
+        <div class="restartBT">
+            <button id="restart">Restart</button>
+        </div>
+        <div id="winmsg"></div>
+        <div class="winDiv"></div>
+        <br>
+
+
+        <!--- game board -->
+        <div class="board"> </div>
+
+    </body>
+</html>

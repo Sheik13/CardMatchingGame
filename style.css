@@ -1,0 +1,177 @@
+/*main body*/
+#main{
+    min-height: 100vh;
+    min-width: 100vw;
+    height: 100%;
+    background-color: lightskyblue;
+    color: darkolivegreen;
+}
+
+/*div for win message*/
+#winmsg{
+  text-align: center;
+  text-shadow: 2px 2px 5px red;
+  font-size: 5rem;
+  color: midnightblue;
+}
+
+/*fade trophy in*/
+@keyframes fade{
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+/*trophy svg*/
+#win{
+  animation-name: fade;
+  animation-duration: 2s;
+}
+
+/* div for trophy svg*/
+.winDiv{
+  width: 100%;
+  position: absolute;
+  z-index: 5;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+
+/*headers*/
+h1{
+    text-align: center;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: x-large;
+    text-shadow: 1px 1px black;
+}
+
+/*paragraphs*/
+p{
+    text-align: center;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: larger;
+    text-shadow: 1px 1px black;
+}
+
+/*center restart button*/
+.restartBT{
+    display: flex;
+    justify-content: center;
+}
+
+/* buttons*/
+button{
+    padding: 8px 16px;
+    font-size: large;
+    border-radius: 12px;
+    background-color: darkolivegreen;
+    color: lavender;
+}
+
+/*gameboard grid*/
+.board{
+    display: grid;
+    justify-content: center;
+    grid-gap: 16px;
+    grid-template-columns: repeat(6, 200px);
+}
+
+/*card styles*/
+.card{
+    height: 200px;
+    width: 150px;
+    border-radius: 12px;
+    background-color: lavender;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: all 0.5s ease-in-out;
+    border: 1px solid black;
+}
+
+/*animal picture*/
+.front-image{
+    width: 60px;
+    height: 60px;
+}
+
+/*flipped class to add to make front visible*/
+.card.flipped{
+    transform: rotateY(180deg);
+}
+
+/*front and back styles*/
+.front, .back{
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    position: absolute;
+    border-radius: 12px;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+}
+
+/*front of card*/
+.card .front {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/*back of card*/
+.card .back{
+    background-image: url('/images/Card_back.svg');
+    background-position: center center;
+    background-size: cover;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+/*Turn front around to not be visible*/
+.card .front{
+    transform: rotateY(180deg);
+}
+
+/* small screen with 3 columns */
+@media screen and (min-width: 0px) and (max-width: 600px) {
+  .card {
+    height: 140px;
+    width: 105px;
+  }
+
+  #win{
+    width: 50%;
+  }
+
+  .board{
+    grid-template-columns: repeat(3, 120px);
+  }
+}
+
+/*Medium screen with 4 columns*/
+@media screen and (min-width: 600px) and (max-width: 1000px) {
+  .card {
+    height: 160px;
+    width: 120px;
+  }
+
+  #win{
+    width: 75%;
+  }
+
+  .board{
+    grid-template-columns: repeat(4, 150px);
+  }
+}
+
+/* slightly smaller screen with 5 columns*/
+@media screen and (min-width: 1000px) and (max-width: 1300px) {
+  .card {
+    height: 180px;
+    width: 135px;
+  }
+
+  .board{
+    grid-template-columns: repeat(5, 180px);
+  }
+}
